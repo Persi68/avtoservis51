@@ -224,19 +224,33 @@ function confirmBooking() {
   const chatId = '7786917389';
   const msg = `🔧 НОВАЯ ЗАПИСЬ С САЙТА\n\n📍 ${postNames[currentPost]}\n📅 Дата: ${dateText} в ${timeText}\n🛠 Услуга: ${service}\n🚗 Авто: ${car || 'Не указано'}\n👤 Клиент: ${name}\n📞 Телефон: ${phone}`;
 
-  fetch(`https://telegram.org{tgToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: chatId, text: msg })
-  }).catch(() => {});
-
   const key = `${currentDay}-${selectedHour}`;
   bookedState[currentPost][key] = true;
   const alertBox = document.getElementById('successAlert');
-  alertBox.innerHTML = `<strong>Запись подтверждена!</strong> ${name}, ждём вас ${dateText} в <strong>${timeText}</strong>.<br>Услуга: ${service}${car ? ' • Авто: ' + car : ''}. Заявка отправлена мастеру в Telegram.`;
+  alertBox.innerHTML = `<strong>Запись подтверждена!</strong> ${name}, ждём вас ${dateText} в <strong>${timeText}</strong>.<br>Услуга: ${service}${car ? ' • Авто: ' + car : ''}. <span id="tgStatus">Отправка в Telegram...</span>`;
   alertBox.style.display = 'block';
   document.getElementById('formPanel').style.display = 'none';
   selectedHour = null;
+  renderSlots();
+
+  const tgUrl = `https://telegram.org{tgToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(msg)}`;
+  fetch(tgUrl)
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('tgStatus').textContent = data.ok ? '✅ Уведомление доставлено в Telegram!' : '⚠️ Ошибка бота: ' + data.description;
+    })
+    .catch(() => {
+      const proxyUrl = `https://corsproxy.io?` + encodeURIComponent(tgUrl);
+      fetch(proxyUrl)
+        .then(r => r.json())
+        .then(d => {
+          document.getElementById('tgStatus').textContent = d.ok ? '✅ Доставлено через резервный канал!' : '⚠️ Ошибка: ' + d.description;
+        })
+        .catch(() => {
+          document.getElementById('tgStatus').textContent = '⚠️ Сервер Telegram недоступен без VPN (нужен шлюз Cloudflare).';
+        });
+    });
+}
   renderSlots();
 }
 
