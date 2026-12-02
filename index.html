@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>АВТОСЕРВИС 51 | ЗАТО Александровск — Онлайн-запись</title>
 <style>
-  :root { --bg: #0f1115; --card: #181b22; --accent: #ff6b00; --accent-hover: #e05e00; --text: #f3f4f6; --muted: #9ca3af; --free: #10b981; --busy: #374151; }
+  :root { --bg: #0f1115; --card: #181b22; --accent: #ff6b00; --accent-hover: #e05e00; --text: #f3f4f6; --muted: #9ca3af; --free: #10b981; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
   .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
@@ -72,7 +72,6 @@
     <button class="tab" onclick="switchCategory('repair', this)">Ремонт и диагностика</button>
   </div>
   <div class="price-grid" id="priceGrid"></div>
-
   <h2 id="booking">Онлайн-запись и свободные окна</h2>
   <div class="booking-box">
     <div class="tabs" id="postTabs">
@@ -125,6 +124,7 @@ const servicesData = {
     { name: 'Сварочные работы и ремонт глушителя', desc: 'Замена гофры, подварка фланцев и трассы выхлопа', price: 'от 1 000 ₽' }
   ]
 };
+
 const hours = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
 const dayNames = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
 const days = [];
@@ -145,7 +145,6 @@ const bookedState = {
 let currentPost = 'tire';
 let currentDay = 0;
 let selectedHour = null;
-
 function switchCategory(cat, btn) {
   document.querySelectorAll('#priceTabs .tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
@@ -207,6 +206,8 @@ function pickSlot(hour) {
   sel.innerHTML = servicesData[currentPost].map(s => `<option value="${s.name}">${s.name} (${s.price})</option>`).join('');
   document.getElementById('formPanel').style.display = 'block';
   document.getElementById('successAlert').style.display = 'none';
+}
+
 function confirmBooking() {
   const name = document.getElementById('clientName').value.trim();
   const phone = document.getElementById('clientPhone').value.trim();
