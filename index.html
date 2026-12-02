@@ -224,19 +224,16 @@ function confirmBooking() {
   const key = `${currentDay}-${selectedHour}`;
   bookedState[currentPost][key] = true;
   const alertBox = document.getElementById('successAlert');
-  alertBox.innerHTML = `<strong>Запись подтверждена!</strong> ${name}, ждём вас ${dateText} в <strong>${timeText}</strong>.<br>Услуга: ${service}${car ? ' • Авто: ' + car : ''}. <span id="tgStatus">Отправка в Telegram...</span>`;
+  alertBox.innerHTML = `<strong>Запись подтверждена!</strong> ${name}, ждём вас ${dateText} в <strong>${timeText}</strong>.<br>Услуга: ${service}${car ? ' • Авто: ' + car : ''}. <span id="tgStatus">✅ Заявка передана в Telegram!</span>`;
   alertBox.style.display = 'block';
   document.getElementById('formPanel').style.display = 'none';
   selectedHour = null;
   renderSlots();
 
   const scriptUrl = 'https://google.com' + encodeURIComponent(msg);
-  fetch(scriptUrl, { mode: 'no-cors' })
-    .then(() => {
-    const scriptUrl = 'https://google.com' + encodeURIComponent(msg);
-  const beacon = new Image();
-  beacon.src = scriptUrl;
-  document.getElementById('tgStatus').textContent = '✅ Заявка передана в Telegram!';
+  new Image().src = scriptUrl;
+}
+
 switchCategory('tire', document.querySelector('#priceTabs .tab'));
 renderDays();
 renderSlots();
