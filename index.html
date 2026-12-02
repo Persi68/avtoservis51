@@ -207,8 +207,6 @@ function pickSlot(hour) {
   sel.innerHTML = servicesData[currentPost].map(s => `<option value="${s.name}">${s.name} (${s.price})</option>`).join('');
   document.getElementById('formPanel').style.display = 'block';
   document.getElementById('successAlert').style.display = 'none';
-}
-
 function confirmBooking() {
   const name = document.getElementById('clientName').value.trim();
   const phone = document.getElementById('clientPhone').value.trim();
@@ -240,18 +238,8 @@ function confirmBooking() {
       document.getElementById('tgStatus').textContent = data.ok ? '✅ Уведомление доставлено в Telegram!' : '⚠️ Ошибка бота: ' + data.description;
     })
     .catch(() => {
-      const proxyUrl = `https://corsproxy.io?` + encodeURIComponent(tgUrl);
-      fetch(proxyUrl)
-        .then(r => r.json())
-        .then(d => {
-          document.getElementById('tgStatus').textContent = d.ok ? '✅ Доставлено через резервный канал!' : '⚠️ Ошибка: ' + d.description;
-        })
-        .catch(() => {
-          document.getElementById('tgStatus').textContent = '⚠️ Сервер Telegram недоступен без VPN (нужен шлюз Cloudflare).';
-        });
+      document.getElementById('tgStatus').textContent = '⚠️ Нужен шлюз Cloudflare для отправки без VPN.';
     });
-}
-  renderSlots();
 }
 
 switchCategory('tire', document.querySelector('#priceTabs .tab'));
