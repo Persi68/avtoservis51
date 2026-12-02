@@ -230,8 +230,9 @@ function confirmBooking() {
   selectedHour = null;
   renderSlots();
 
-  const scriptUrl = 'https://google.com' + encodeURIComponent(msg);
-  new Image().src = scriptUrl;
+    const scriptUrl = 'https://script.google.com/macros/s/' + 'AKfycbxMjhDo2irW3Y5VE6xwqckfrjSWTNKP2Dhc7zhAN7D3j-5R81-IcGy916SRe0DWM0T3MA/exec?text=' + encodeURIComponent(msg);
+
+  fetch(scriptUrl, { mode: 'no-cors' });
 }
 
 switchCategory('tire', document.querySelector('#priceTabs .tab'));
