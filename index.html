@@ -232,17 +232,17 @@ function confirmBooking() {
   selectedHour = null;
   renderSlots();
 
-  fetch('https://tg-zayavki51.persy1496.workers.dev/', {
+  fetch('https://script.google.com/macros/s/AKfycbxMjhDo2irW3Y5VE6xwqckfrjSWTNKP2Dhc7zhAN7D3j-5R81-IcGy916SRe0DWM0T3MA/exec', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ token: tgToken, chat_id: chatId, text: msg })
   })
-    .then(r => r.json())
-    .then(data => {
-      document.getElementById('tgStatus').textContent = data.ok ? '✅ Уведомление доставлено в Telegram!' : '⚠️ Ошибка бота: ' + data.description;
+    .then(() => {
+      document.getElementById('tgStatus').textContent = '✅ Заявка отправлена мастеру в Telegram!';
     })
     .catch(() => {
-      document.getElementById('tgStatus').textContent = '⚠️ Ошибка связи со шлюзом.';
+      document.getElementById('tgStatus').textContent = '⚠️ Ошибка отправки.';
     });
 }
 
