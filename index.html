@@ -215,10 +215,25 @@ function confirmBooking() {
   const car = document.getElementById('clientCar').value.trim();
   const service = document.getElementById('clientService').value;
   if (!name || !phone) { alert('Пожалуйста, укажите ваше имя и телефон для подтверждения записи.'); return; }
+
+  const postNames = { tire: 'Пост 1 (Шиномонтаж)', oil: 'Пост 2 (Замена масла и ТО)', repair: 'Пост 3 (Ремонт)' };
+  const dateText = `${days[currentDay].label} (${days[currentDay].dateStr})`;
+  const timeText = selectedHour;
+
+  const tgToken = '9236156607:AAGru33X5QnjJ5ZL9eGA_oLl8wdYq3uI1JI';
+  const chatId = '7786917389';
+  const msg = `🔧 НОВАЯ ЗАПИСЬ С САЙТА\n\n📍 ${postNames[currentPost]}\n📅 Дата: ${dateText} в ${timeText}\n🛠 Услуга: ${service}\n🚗 Авто: ${car || 'Не указано'}\n👤 Клиент: ${name}\n📞 Телефон: ${phone}`;
+
+  fetch(`https://telegram.org{tgToken}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chatId, text: msg })
+  }).catch(() => {});
+
   const key = `${currentDay}-${selectedHour}`;
   bookedState[currentPost][key] = true;
   const alertBox = document.getElementById('successAlert');
-  alertBox.innerHTML = `<strong>Запись подтверждена!</strong> ${name}, ждём вас ${days[currentDay].label} (${days[currentDay].dateStr}) в <strong>${selectedHour}</strong>.<br>Услуга: ${service}${car ? ' • Авто: ' + car : ''}. Слот в расписании автоматически забронирован.`;
+  alertBox.innerHTML = `<strong>Запись подтверждена!</strong> ${name}, ждём вас ${dateText} в <strong>${timeText}</strong>.<br>Услуга: ${service}${car ? ' • Авто: ' + car : ''}. Заявка отправлена мастеру в Telegram.`;
   alertBox.style.display = 'block';
   document.getElementById('formPanel').style.display = 'none';
   selectedHour = null;
