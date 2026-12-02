@@ -233,13 +233,10 @@ function confirmBooking() {
   const scriptUrl = 'https://google.com' + encodeURIComponent(msg);
   fetch(scriptUrl, { mode: 'no-cors' })
     .then(() => {
-      document.getElementById('tgStatus').textContent = '✅ Заявка отправлена мастеру в Telegram!';
-    })
-    .catch(() => {
-      document.getElementById('tgStatus').textContent = '⚠️ Ошибка отправки.';
-    });
-}
-
+    const scriptUrl = 'https://google.com' + encodeURIComponent(msg);
+  const beacon = new Image();
+  beacon.src = scriptUrl;
+  document.getElementById('tgStatus').textContent = '✅ Заявка передана в Telegram!';
 switchCategory('tire', document.querySelector('#priceTabs .tab'));
 renderDays();
 renderSlots();
