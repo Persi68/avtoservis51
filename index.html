@@ -232,14 +232,17 @@ function confirmBooking() {
   selectedHour = null;
   renderSlots();
 
-  const tgUrl = `https://telegram.org{tgToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(msg)}`;
-  fetch(tgUrl)
+  fetch('https://tg-zayavki51.persy1496.workers.dev/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token: tgToken, chat_id: chatId, text: msg })
+  })
     .then(r => r.json())
     .then(data => {
       document.getElementById('tgStatus').textContent = data.ok ? '✅ Уведомление доставлено в Telegram!' : '⚠️ Ошибка бота: ' + data.description;
     })
     .catch(() => {
-      document.getElementById('tgStatus').textContent = '⚠️ Нужен шлюз Cloudflare для отправки без VPN.';
+      document.getElementById('tgStatus').textContent = '⚠️ Ошибка связи со шлюзом.';
     });
 }
 
