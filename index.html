@@ -219,8 +219,6 @@ function confirmBooking() {
   const dateText = `${days[currentDay].label} (${days[currentDay].dateStr})`;
   const timeText = selectedHour;
 
-  const tgToken = '9236156607:AAGru33X5QnjJ5ZL9eGA_oLl8wdYq3uI1JI';
-  const chatId = '7786917389';
   const msg = `🔧 НОВАЯ ЗАПИСЬ С САЙТА\n\n📍 ${postNames[currentPost]}\n📅 Дата: ${dateText} в ${timeText}\n🛠 Услуга: ${service}\n🚗 Авто: ${car || 'Не указано'}\n👤 Клиент: ${name}\n📞 Телефон: ${phone}`;
 
   const key = `${currentDay}-${selectedHour}`;
@@ -232,12 +230,8 @@ function confirmBooking() {
   selectedHour = null;
   renderSlots();
 
-  fetch('https://script.google.com/macros/s/AKfycbxMjhDo2irW3Y5VE6xwqckfrjSWTNKP2Dhc7zhAN7D3j-5R81-IcGy916SRe0DWM0T3MA/exec', {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ token: tgToken, chat_id: chatId, text: msg })
-  })
+  const scriptUrl = 'https://google.com' + encodeURIComponent(msg);
+  fetch(scriptUrl, { mode: 'no-cors' })
     .then(() => {
       document.getElementById('tgStatus').textContent = '✅ Заявка отправлена мастеру в Telegram!';
     })
