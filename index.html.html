@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АВТОСЕРВИС 51 | ЗАТО Александровск — Онлайн-запись</title>
+<style>
+  :root { --bg: #0f1115; --card: #181b22; --accent: #ff6b00; --accent-hover: #e05e00; --text: #f3f4f6; --muted: #9ca3af; --free: #10b981; --busy: #374151; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+  .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+  header { background: linear-gradient(135deg, #161920 0%, #1f242f 100%); border-bottom: 1px solid #2a303c; padding: 28px 0; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+  .logo { font-size: 24px; font-weight: 800; letter-spacing: 0.5px; }
+  .logo span { color: var(--accent); }
+  .badge { background: rgba(255,107,0,0.15); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+  .hero { margin-top: 25px; }
+  .hero h1 { font-size: 32px; margin-bottom: 10px; }
+  .hero p { color: var(--muted); max-width: 650px; margin-bottom: 20px; }
+  .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-block; text-decoration: none; }
+  .btn:hover { background: var(--accent-hover); }
+  h2 { font-size: 24px; margin: 35px 0 18px; border-left: 4px solid var(--accent); padding-left: 12px; }
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tab { background: var(--card); border: 1px solid #2d3340; color: var(--text); padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
+  .price-card { background: var(--card); border: 1px solid #262b36; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+  .price-card h3 { font-size: 17px; margin-bottom: 6px; }
+  .price-card p { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .price-val { font-size: 20px; font-weight: 700; color: var(--accent); }
+  .booking-box { background: var(--card); border: 1px solid #2a303c; border-radius: 14px; padding: 24px; }
+  .days-bar { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; }
+  .day-btn { background: #12141a; border: 1px solid #2d3340; color: var(--text); padding: 10px 16px; border-radius: 10px; cursor: pointer; min-width: 115px; text-align: center; transition: 0.2s; }
+  .day-btn.active { border-color: var(--accent); background: rgba(255,107,0,0.12); }
+  .day-btn small { display: block; color: var(--muted); font-size: 12px; }
+  .legend { display: flex; gap: 20px; font-size: 14px; margin-bottom: 16px; color: var(--muted); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+  .slot { padding: 14px 10px; border-radius: 10px; text-align: center; font-weight: 600; border: 1px solid transparent; transition: 0.2s; }
+  .slot.free { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.4); color: #34d399; cursor: pointer; }
+  .slot.free:hover { background: rgba(16,185,129,0.25); transform: translateY(-2px); }
+  .slot.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .slot.busy { background: #14171d; border-color: #262b36; color: #6b7280; cursor: not-allowed; }
+  .slot span { display: block; font-size: 12px; font-weight: 400; margin-top: 3px; }
+  .form-panel { margin-top: 24px; padding-top: 20px; border-top: 1px solid #2a303c; display: none; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+  input, select { width: 100%; background: #111318; border: 1px solid #323946; color: #fff; padding: 12px; border-radius: 8px; font-size: 15px; }
+  input:focus, select:focus { outline: none; border-color: var(--accent); }
+  .alert { background: rgba(16,185,129,0.15); border: 1px solid var(--free); color: #a7f3d0; padding: 16px; border-radius: 10px; margin-top: 20px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="logo">АВТОСЕРВИС <span>51</span> | ЗАТО Александровск</div>
+      <div class="badge">Ежедневно 09:00 – 21:00 • Без очередей</div>
+    </div>
+    <div class="hero">
+      <h1>Шиномонтаж, замена масла и ремонт ходовой по записи</h1>
+      <p>Выберите нужный пост, удобный день и свободное окошко в календаре ниже — бокс будет ждать именно вас без живой очереди.</p>
+      <a href="#booking" class="btn">Выбрать свободное время</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <h2>Услуги и стоимость</h2>
+  <div class="tabs" id="priceTabs">
+    <button class="tab active" onclick="switchCategory('tire', this)">Шиномонтаж</button>
+    <button class="tab" onclick="switchCategory('oil', this)">Замена масла и ТО</button>
+    <button class="tab" onclick="switchCategory('repair', this)">Ремонт и диагностика</button>
+  </div>
+  <div class="price-grid" id="priceGrid"></div>
+
+  <h2 id="booking">Онлайн-запись и свободные окна</h2>
+  <div class="booking-box">
+    <div class="tabs" id="postTabs">
+      <button class="tab active" onclick="switchPost('tire', this)">Пост 1: Шиномонтаж</button>
+      <button class="tab" onclick="switchPost('oil', this)">Пост 2: Замена масла и ТО</button>
+      <button class="tab" onclick="switchPost('repair', this)">Пост 3: Ремонт и диагностика</button>
+    </div>
+
+    <div class="days-bar" id="daysBar"></div>
+
+    <div class="legend">
+      <div><span class="dot" style="background:#10b981"></span>Свободно (нажмите для записи)</div>
+      <div><span class="dot" style="background:#4b5563"></span>Занято</div>
+    </div>
+
+    <div class="slots-grid" id="slotsGrid"></div>
+
+    <div class="form-panel" id="formPanel">
+      <h3 id="selectedTitle">Запись на время: —</h3>
+      <div class="form-grid">
+        <input type="text" id="clientName" placeholder="Ваше имя (например, Алексей)">
+        <input type="tel" id="clientPhone" placeholder="Телефон (+7 9XX XXX-XX-XX)">
+        <input type="text" id="clientCar" placeholder="Марка авто и радиус (Kia Rio, R16)">
+        <select id="clientService"></select>
+      </div>
+      <button class="btn" onclick="confirmBooking()">Подтвердить запись</button>
+    </div>
+
+    <div class="alert" id="successAlert"></div>
+  </div>
+</div>
+
+<script>
+const servicesData = {
+  tire: [
+    { name: 'Комплексная переобувка R13–R15', desc: 'Снятие/установка, демонтаж, монтаж, балансировка 4 колёс', price: 'от 1 600 ₽' },
+    { name: 'Комплексная переобувка R16–R18', desc: 'Полный цикл переобувки с грузиками и проверкой давления', price: 'от 2 200 ₽' },
+    { name: 'Кроссоверы и внедорожники R19+', desc: 'Усиленный профиль, RunFlat, точная балансировка', price: 'от 2 800 ₽' },
+    { name: 'Ремонт прокола / жгут / заплатка', desc: 'Быстрое устранение прокола с проверкой герметичности', price: 'от 400 ₽' }
+  ],
+  oil: [
+    { name: 'Замена масла в ДВС + масляный фильтр', desc: 'Слив/откачка старого масла, установка нового фильтра', price: 'от 800 ₽' },
+    { name: 'Замена воздушного и салонного фильтров', desc: 'Комплексная замена фильтрующих элементов', price: 'от 300 ₽' },
+    { name: 'Замена передних/задних тормозных колодок', desc: 'Обслуживание направляющих суппортов и замена колодок', price: 'от 1 200 ₽' },
+    { name: 'Замена масла в МКПП / АКПП (частичная)', desc: 'Проверка уровня и обновление трансмиссионной жидкости', price: 'от 1 500 ₽' }
+  ],
+  repair: [
+    { name: 'Компьютерная диагностика + осмотр ходовой', desc: 'Проверка подвески на подъёмнике и чтение ошибок ЭБУ', price: 'от 700 ₽' },
+    { name: 'Замена шаровых, стоек стабилизатора, рычагов', desc: 'Ремонт элементов передней и задней подвески', price: 'от 900 ₽' },
+    { name: 'Сварочные работы и ремонт глушителя', desc: 'Замена гофры, подварка фланцев и трассы выхлопа', price: 'от 1 000 ₽' }
+  ]
+};
+const hours = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+const dayNames = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const days = [];
+for (let i = 0; i < 7; i++) {
+  const d = new Date();
+  d.setDate(d.getDate() + i);
+  const label = i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : dayNames[d.getDay()];
+  const dateStr = d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
+  days.push({ id: i, label, dateStr });
+}
+
+const bookedState = {
+  tire: { '0-10:00': true, '0-11:00': true, '0-15:00': true, '0-18:00': true, '1-12:00': true, '1-17:00': true, '2-14:00': true },
+  oil:  { '0-09:00': true, '0-14:00': true, '1-10:00': true, '1-16:00': true },
+  repair: { '0-12:00': true, '0-13:00': true, '1-11:00': true }
+};
+
+let currentPost = 'tire';
+let currentDay = 0;
+let selectedHour = null;
+
+function switchCategory(cat, btn) {
+  document.querySelectorAll('#priceTabs .tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('priceGrid');
+  grid.innerHTML = servicesData[cat].map(s => `
+    <div class="price-card">
+      <div><h3>${s.name}</h3><p>${s.desc}</p></div>
+      <div class="price-val">${s.price}</div>
+    </div>
+  `).join('');
+}
+
+function switchPost(post, btn) {
+  currentPost = post;
+  selectedHour = null;
+  document.getElementById('formPanel').style.display = 'none';
+  document.querySelectorAll('#postTabs .tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderSlots();
+}
+
+function renderDays() {
+  const bar = document.getElementById('daysBar');
+  bar.innerHTML = days.map(d => `
+    <button class="day-btn ${d.id === currentDay ? 'active' : ''}" onclick="selectDay(${d.id})">
+      <strong>${d.label}</strong>
+      <small>${d.dateStr}</small>
+    </button>
+  `).join('');
+}
+
+function selectDay(id) {
+  currentDay = id;
+  selectedHour = null;
+  document.getElementById('formPanel').style.display = 'none';
+  renderDays();
+  renderSlots();
+}
+
+function renderSlots() {
+  const grid = document.getElementById('slotsGrid');
+  grid.innerHTML = hours.map(h => {
+    const key = `${currentDay}-${h}`;
+    const isBusy = bookedState[currentPost][key];
+    const isSel = selectedHour === h;
+    if (isBusy) {
+      return `<div class="slot busy">${h}<span>Занято</span></div>`;
+    }
+    return `<div class="slot free ${isSel ? 'selected' : ''}" onclick="pickSlot('${h}')">${h}<span>${isSel ? 'Выбрано' : 'Свободно'}</span></div>`;
+  }).join('');
+}
+
+function pickSlot(hour) {
+  selectedHour = hour;
+  renderSlots();
+  const postNames = { tire: 'Пост 1 (Шиномонтаж)', oil: 'Пост 2 (Замена масла и ТО)', repair: 'Пост 3 (Ремонт)' };
+  document.getElementById('selectedTitle').textContent = `Запись: ${postNames[currentPost]} • ${days[currentDay].label} (${days[currentDay].dateStr}) в ${hour}`;
+  const sel = document.getElementById('clientService');
+  sel.innerHTML = servicesData[currentPost].map(s => `<option value="${s.name}">${s.name} (${s.price})</option>`).join('');
+  document.getElementById('formPanel').style.display = 'block';
+  document.getElementById('successAlert').style.display = 'none';
+}
+
+function confirmBooking() {
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const car = document.getElementById('clientCar').value.trim();
+  const service = document.getElementById('clientService').value;
+  if (!name || !phone) { alert('Пожалуйста, укажите ваше имя и телефон для подтверждения записи.'); return; }
+  const key = `${currentDay}-${selectedHour}`;
+  bookedState[currentPost][key] = true;
+  const alertBox = document.getElementById('successAlert');
+  alertBox.innerHTML = `<strong>Запись подтверждена!</strong> ${name}, ждём вас ${days[currentDay].label} (${days[currentDay].dateStr}) в <strong>${selectedHour}</strong>.<br>Услуга: ${service}${car ? ' • Авто: ' + car : ''}. Слот в расписании автоматически забронирован.`;
+  alertBox.style.display = 'block';
+  document.getElementById('formPanel').style.display = 'none';
+  selectedHour = null;
+  renderSlots();
+}
+
+switchCategory('tire', document.querySelector('#priceTabs .tab'));
+renderDays();
+renderSlots();
+</script>
+</body>
+</html>
